@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Grace Ghomssi</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f0f0f; color: #e0e0e0; min-height: 100vh; }
+
+    /* LOGIN */
+    .login-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .login-card { background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2.5rem; width: 100%; max-width: 360px; text-align: center; }
+    .login-logo { font-size: 18px; font-weight: 600; color: #d4a96a; margin-bottom: 0.5rem; }
+    .login-sub { font-size: 13px; color: #666; margin-bottom: 2rem; }
+    .login-card input { width: 100%; padding: 10px 14px; background: #111; border: 1px solid #333; border-radius: 8px; color: white; font-size: 14px; margin-bottom: 1rem; font-family: inherit; }
+    .login-card input:focus { outline: none; border-color: #d4a96a; }
+    .login-btn { width: 100%; background: #d4a96a; color: #0f0f0f; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .login-error { color: #e74c3c; font-size: 13px; margin-top: 0.75rem; display: none; }
+
+    /* DASHBOARD */
+    .dashboard { display: none; }
+    .dash-nav { background: #1a1a1a; border-bottom: 1px solid #333; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .dash-logo { font-size: 16px; font-weight: 600; color: #d4a96a; }
+    .dash-logout { background: none; border: 1px solid #444; color: #aaa; padding: 6px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .dash-logout:hover { border-color: #d4a96a; color: #d4a96a; }
+
+    .dash-content { padding: 2rem; max-width: 1100px; margin: 0 auto; }
+
+    /* STATS */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card { background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 1.5rem; text-align: center; }
+    .stat-card .num { font-size: 36px; font-weight: 700; color: #d4a96a; }
+    .stat-card .label { font-size: 13px; color: #666; margin-top: 4px; }
+
+    /* TABLE */
+    .table-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .table-title { font-size: 18px; font-weight: 600; }
+    .refresh-btn { background: none; border: 1px solid #444; color: #aaa; padding: 6px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 6px; }
+    .refresh-btn:hover { border-color: #d4a96a; color: #d4a96a; }
+
+    .demandes-table { width: 100%; border-collapse: collapse; }
+    .demandes-table th { background: #1a1a1a; color: #888; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 16px; text-align: left; border-bottom: 1px solid #333; }
+    .demandes-table td { padding: 14px 16px; border-bottom: 1px solid #222; font-size: 14px; vertical-align: top; }
+    .demandes-table tr:hover td { background: #1a1a1a; }
+    .demandes-table tr:last-child td { border-bottom: none; }
+
+    .nom-cell { font-weight: 500; color: #e0e0e0; }
+    .email-cell { color: #d4a96a; font-size: 13px; }
+    .msg-cell { color: #aaa; font-size: 13px; line-height: 1.5; max-width: 400px; }
+    .date-cell { color: #555; font-size: 12px; white-space: nowrap; }
+    .reply-btn { background: none; border: 1px solid #444; color: #aaa; padding: 5px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; }
+    .reply-btn:hover { border-color: #d4a96a; color: #d4a96a; }
+
+    .empty-state { text-align: center; padding: 4rem; color: #555; }
+    .empty-state i { font-size: 48px; margin-bottom: 1rem; display: block; }
+
+    .loading { text-align: center; padding: 3rem; color: #555; }
+
+    .table-wrapper { background: #1a1a1a; border: 1px solid #333; border-radius: 12px; overflow: hidden; overflow-x: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="login-logo">GG · DASHBOARD</div>
+      <div class="login-sub">Tableau de bord privé — Grace Ghomssi</div>
+      <input type="password" id="pwd-input" placeholder="Mot de passe" onkeypress="if(event.key==='Enter') login()" />
+      <button class="login-btn" onclick="login()">Accéder au dashboard</button>
+      <div class="login-error" id="login-error">Mot de passe incorrect.</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard" id="dashboard">
+    <nav class="dash-nav">
+      <div class="dash-logo">✦ GRACE GHOMSSI — Dashboard</div>
+      <button class="dash-logout" onclick="logout()"><i class="ti ti-logout"></i> Déconnexion</button>
+    </nav>
+
+    <div class="dash-content">
+      <!-- Stats -->
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card"><div class="num" id="total-count">—</div><div class="label">Demandes totales</div></div>
+        <div class="stat-card"><div class="num" id="today-count">—</div><div class="label">Aujourd'hui</div></div>
+        <div class="stat-card"><div class="num" id="week-count">—</div><div class="label">Cette semaine</div></div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-header">
+        <div class="table-title">Toutes les demandes</div>
+        <button class="refresh-btn" onclick="chargerDemandes()">
+          <i class="ti ti-refresh"></i> Actualiser
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="loading" id="loading">
+          <i class="ti ti-loader" style="font-size:32px;display:block;margin-bottom:0.5rem"></i>
+          Chargement des demandes...
+        </div>
+        <div id="empty-state" class="empty-state" style="display:none">
+          <i class="ti ti-inbox"></i>
+          Aucune demande pour l'instant.<br>
+          <span style="font-size:13px">Les messages de tes clients apparaîtront ici.</span>
+        </div>
+        <table class="demandes-table" id="demandes-table" style="display:none">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Message</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="demandes-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://ermvepkaqnykzzytyrnp.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_Ln6YzuitXlo5VRsnclEJ7Q_ydCJgtNv';
+    const MOT_DE_PASSE = 'Grace2025!';
+
+    const { createClient } = supabase;
+    const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    function login() {
+      const pwd = document.getElementById('pwd-input').value;
+      if (pwd === MOT_DE_PASSE) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        sessionStorage.setItem('dash_auth', '1');
+        chargerDemandes();
+      } else {
+        document.getElementById('login-error').style.display = 'block';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('dash_auth');
+      document.getElementById('login-screen').style.display = 'flex';
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('pwd-input').value = '';
+    }
+
+    // Auto-login si session active
+    if (sessionStorage.getItem('dash_auth') === '1') {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      chargerDemandes();
+    }
+
+    async function chargerDemandes() {
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('demandes-table').style.display = 'none';
+      document.getElementById('empty-state').style.display = 'none';
+
+      const { data, error } = await db
+        .from('demandes')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      document.getElementById('loading').style.display = 'none';
+
+      if (error) {
+        alert('Erreur : ' + error.message);
+        return;
+      }
+
+      // Stats
+      const now = new Date();
+      const today = data.filter(d => new Date(d.created_at).toDateString() === now.toDateString());
+      const weekAgo = new Date(now - 7 * 24 * 60 * 60 * 1000);
+      const thisWeek = data.filter(d => new Date(d.created_at) > weekAgo);
+
+      document.getElementById('total-count').textContent = data.length;
+      document.getElementById('today-count').textContent = today.length;
+      document.getElementById('week-count').textContent = thisWeek.length;
+
+      if (data.length === 0) {
+        document.getElementById('empty-state').style.display = 'block';
+        return;
+      }
+
+      // Remplir le tableau
+      const tbody = document.getElementById('demandes-body');
+      tbody.innerHTML = '';
+      data.forEach(d => {
+        const date = new Date(d.created_at).toLocaleDateString('fr-FR', {
+          day: '2-digit', month: 'short', year: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="nom-cell">${escapeHtml(d.nom)}</td>
+          <td class="email-cell">${escapeHtml(d.email)}</td>
+          <td class="msg-cell">${escapeHtml(d.message)}</td>
+          <td class="date-cell">${date}</td>
+          <td><a class="reply-btn" href="mailto:${escapeHtml(d.email)}?subject=Re: Votre demande de projet">
+            <i class="ti ti-mail"></i> Répondre
+          </a></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('demandes-table').style.display = 'table';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>

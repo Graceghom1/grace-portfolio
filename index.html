@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grace Ghomssi — Développeuse freelance Java/Angular & IA</title>
+  <meta name="description" content="Développeuse freelance Java, Angular et Automatisation IA partout en France. Applications métier, chatbots, sites web premium. Devis gratuit sous 24h." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" role="navigation">
+    <div class="nav-logo">GG · GRACE GHOMSSI</div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Me contacter</a>
+    <button class="nav-burger" onclick="toggleMenu()" aria-label="Menu">
+      <i class="ti ti-menu-2"></i>
+    </button>
+  </nav>
+
+  <!-- MENU MOBILE -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#portfolio" onclick="toggleMenu()">Portfolio</a>
+    <a href="#stack" onclick="toggleMenu()">Stack</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">✨ Disponible partout en France · 100% Remote</div>
+    <h1>Développeuse <span class="gold">Java / Angular</span><br>& Automatisation <span class="gold">IA</span></h1>
+    <p class="hero-sub">J'aide les PME à moderniser leurs outils et automatiser leurs processus grâce à l'intelligence artificielle. 3 ans d'expérience. Délais courts. Prix transparents.</p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary">Voir mes projets</a>
+      <a href="#contact" class="btn-secondary">Discutons de votre projet</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">3 ans</div><div class="stat-label">D'expérience</div></div>
+      <div class="stat"><div class="stat-num">Java 17</div><div class="stat-label">Spring Boot</div></div>
+      <div class="stat"><div class="stat-num">Angular 18</div><div class="stat-label">Front-end</div></div>
+      <div class="stat"><div class="stat-num">IA</div><div class="stat-label">Claude · GPT</div></div>
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-alt">
+    <div class="section-inner">
+      <h2 class="section-title">Ce que je fais</h2>
+      <p class="section-sub">Des solutions concrètes adaptées aux besoins de votre entreprise</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon purple"><i class="ti ti-robot"></i></div>
+          <div class="service-name">Automatisation IA <span class="badge-ai">IA</span></div>
+          <p class="service-desc">Chatbots intelligents, traitement automatique d'emails, génération de devis, classement de documents sans intervention manuelle.</p>
+          <div class="service-price">À partir de 1 500 €</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon gold"><i class="ti ti-device-desktop-code"></i></div>
+          <div class="service-name">Application métier</div>
+          <p class="service-desc">Logiciels sur mesure : gestion de stock, CRM, planning, tableau de bord analytique. Java Spring Boot + Angular.</p>
+          <div class="service-price">À partir de 2 000 €</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon teal"><i class="ti ti-world"></i></div>
+          <div class="service-name">Site web premium</div>
+          <p class="service-desc">Site vitrine moderne avec réservation en ligne, paiement intégré et espace client. Design professionnel et responsive.</p>
+          <div class="service-price">À partir de 1 200 €</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon gray"><i class="ti ti-settings"></i></div>
+          <div class="service-name">Maintenance mensuelle</div>
+          <p class="service-desc">Suivi mensuel, mises à jour de sécurité, corrections de bugs, petites évolutions et support prioritaire.</p>
+          <div class="service-price">À partir de 50 €/mois</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="section">
+    <h2 class="section-title">Projets réalisés</h2>
+    <p class="section-sub">Des exemples concrets de ce que je livre à mes clients</p>
+    <div class="portfolio-grid">
+      <div class="project-card">
+        <div class="project-preview dark">✂️</div>
+        <div class="project-info">
+          <h3 class="project-name">Bella Coiffure</h3>
+          <p class="project-desc">Site vitrine + réservation en ligne + chatbot IA qui répond aux clients 24h/24</p>
+          <div class="project-tags">
+            <span class="tag">HTML/CSS/JS</span>
+            <span class="tag">Chatbot IA</span>
+            <span class="tag">Réservation</span>
+          </div>
+          <a class="project-link" href="https://github.com/Graceghom1/bella-coiffure" target="_blank">
+            <i class="ti ti-brand-github"></i> Voir sur GitHub
+          </a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-preview light">👗</div>
+        <div class="project-info">
+          <h3 class="project-name">Tiche Boutique</h3>
+          <p class="project-desc">E-commerce full-stack avec catalogue, panier, commandes et assistant shopping IA</p>
+          <div class="project-tags">
+            <span class="tag">Java Spring Boot</span>
+            <span class="tag">Angular 18</span>
+            <span class="tag">API REST</span>
+            <span class="tag">IA</span>
+          </div>
+          <a class="project-link" href="https://github.com/Graceghom1/tiche-boutique" target="_blank">
+            <i class="ti ti-brand-github"></i> Voir sur GitHub
+          </a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-preview dark" style="background:#0d1117">🚀</div>
+        <div class="project-info">
+          <h3 class="project-name">Votre projet ici</h3>
+          <p class="project-desc">Vous avez une idée ? Je la concrétise en quelques semaines. Devis gratuit sous 24h.</p>
+          <div class="project-tags">
+            <span class="tag">Sur mesure</span>
+            <span class="tag">Devis gratuit</span>
+          </div>
+          <a class="project-link" href="#contact">
+            <i class="ti ti-arrow-right"></i> Discutons-en
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack" class="section-alt">
+    <div class="section-inner">
+      <h2 class="section-title">Ma stack technique</h2>
+      <p class="section-sub">Les technologies que je maîtrise et utilise au quotidien</p>
+      <div class="stack-grid">
+        <div class="stack-item"><div class="stack-icon">☕</div><div class="stack-name">Java 17</div></div>
+        <div class="stack-item"><div class="stack-icon">🍃</div><div class="stack-name">Spring Boot</div></div>
+        <div class="stack-item"><div class="stack-icon">🔺</div><div class="stack-name">Angular 18</div></div>
+        <div class="stack-item"><div class="stack-icon">🐍</div><div class="stack-name">Python</div></div>
+        <div class="stack-item"><div class="stack-icon">🤖</div><div class="stack-name">Claude API</div></div>
+        <div class="stack-item"><div class="stack-icon">🗄️</div><div class="stack-name">PostgreSQL</div></div>
+        <div class="stack-item"><div class="stack-icon">🐙</div><div class="stack-name">GitHub</div></div>
+        <div class="stack-item"><div class="stack-icon">🐳</div><div class="stack-name">Docker</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2 class="section-title">Parlons de votre projet</h2>
+    <p class="section-sub">Devis gratuit sous 24h · Disponible immédiatement</p>
+    <div class="contact-card">
+      <div class="form-group">
+        <label class="form-label" for="c-nom">Votre nom</label>
+        <input type="text" id="c-nom" placeholder="Marie Dupont" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="c-email">Email</label>
+        <input type="email" id="c-email" placeholder="marie@entreprise.fr" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="c-msg">Votre projet</label>
+        <textarea id="c-msg" rows="4" placeholder="Décrivez votre besoin en quelques lignes..."></textarea>
+      </div>
+      <button class="send-btn" id="send-btn" onclick="envoyerMessage()">
+        <i class="ti ti-send"></i> Envoyer ma demande
+      </button>
+      <div class="success-msg" id="success-msg">
+        ✓ Message reçu ! Je vous réponds sous 24h.
+      </div>
+      <div class="error-msg" id="error-msg">
+        ✗ Une erreur est survenue. Contactez-moi directement par email.
+      </div>
+    </div>
+
+    <div class="contact-links">
+      <a class="contact-link" href="https://linkedin.com/in/grace-ghomssi" target="_blank">
+        <i class="ti ti-brand-linkedin" style="color:#0077b5"></i> LinkedIn
+      </a>
+      <a class="contact-link" href="https://malt.fr/profile/grace-ghomssi" target="_blank">
+        <i class="ti ti-briefcase" style="color:#d4a96a"></i> Malt
+      </a>
+      <a class="contact-link" href="https://github.com/Graceghom1" target="_blank">
+        <i class="ti ti-brand-github"></i> GitHub
+      </a>
+      <a class="contact-link" href="mailto:graceghomssi@gmail.com">
+        <i class="ti ti-mail" style="color:#d4a96a"></i> graceghomssi@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <strong>Grace Ghomssi</strong> · Développeuse freelance Java/Angular & IA · France<br>
+    <span class="footer-sub">graceghomssi@gmail.com · Disponible partout en France · 100% Remote</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
